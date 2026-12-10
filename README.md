@@ -1,4 +1,4 @@
-# SQL_Refresher
+# SQL_Refresher (Using Postgres)
 Going back to the basics to refresh knowledge
 
 
