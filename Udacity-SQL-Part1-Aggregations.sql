@@ -165,3 +165,25 @@ JOIN region r
 ON r.id = s.region_id
 GROUP BY region, w.channel
 ORDER BY occurrences DESC;
+
+--Use DISTINCT to test if there are any accounts associated with more than one region.
+SELECT account, COUNT(*) count
+FROM
+       (
+       SELECT DISTINCT a.name account, r.name region
+       FROM accounts a
+       JOIN sales_reps s
+       ON a.sales_rep_id = s.id
+       JOIN region r
+       ON s.region_id = r.id
+       ORDER BY account
+       )
+GROUP BY account
+ORDER BY count DESC;
+
+--Have any sales reps worked on more than one account?
+SELECT DISTINCT s.name sales_rep, a.name account
+FROM sales_reps s
+JOIN accounts a
+ON a.sales_rep_id = s.id
+ORDER BY sales_rep;
