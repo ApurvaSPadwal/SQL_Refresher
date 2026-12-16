@@ -1,4 +1,3 @@
--- NULLS i the data
 -- find accounts in the data where there are no primary_poc's assigned
 SELECT *
 FROM accounts
