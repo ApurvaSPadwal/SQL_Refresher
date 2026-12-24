@@ -180,6 +180,64 @@ WHERE a.name =
 GROUP BY 1, 2;
 
 --What is the lifetime average amount spent in terms of total_amt_usd for the top 10 total spending accounts?
-
+SELECT AVG(total_spend) lifetime_average
+FROM
+	(
+	SELECT a.name, SUM(o.total_amt_usd) total_spend
+	FROM accounts a
+	JOIN orders o
+	ON a.id = o.account_id
+	GROUP BY 1
+	ORDER BY 2 DESC
+	LIMIT 10
+	);
 
 --What is the lifetime average amount spent in terms of total_amt_usd, including only the companies that spent more per order, on average, than the average of all orders.
+SELECT AVG(company_spend) lifetime_average
+FROM
+	(
+	SELECT a.name company, SUM(o.total_amt_usd) company_spend
+	FROM orders o
+	JOIN accounts a
+	ON a.id = o.account_id
+	GROUP BY 1
+	HAVING AVG(o.total_amt_usd) >
+		(
+		SELECT AVG(total_amt_usd) avg_all
+		FROM orders o
+		JOIN accounts a
+		ON a.id = o.account_id
+		)
+	);
+
+--WITH Statements (Used with Common Table Expression or CTEs)
+--Find the average number of events for each channel per day.
+WITH events_per_day AS
+(
+SELECT channel, DATE_TRUNC('day', occurred_at) per_day, COUNT(*) events
+FROM web_events
+GROUP BY 1, 2
+ORDER BY 2
+)
+
+SELECT channel, AVG(events)
+FROM events_per_day
+GROUP BY 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
